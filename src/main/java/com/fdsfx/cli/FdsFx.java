@@ -1,18 +1,24 @@
 package com.fdsfx.cli;
 
-import com.fdsfx.cli.subcommands.FdsFxLinkedList;
+import com.fdsfx.cli.subcommands.FdsFxBinarySearchTree;
+import picocli.CommandLine;
 import picocli.CommandLine.*;
 
 import java.util.concurrent.Callable;
 
-@Command(name = "fdsfx", mixinStandardHelpOptions = true, version = "fdsfx 1.0",
-    description = "Visualizes common data structures (e.g. linked list, BST, etc.) for easier learning and convenience.",
-    subcommands = {
-        FdsFxLinkedList.class,
-    })
-public class FdsFx implements Callable<Integer> {
-    @Override
-    public Integer call() throws Exception {
+@Command(
+        name = "fdsfx",
+        description = "Visualizes common data structures (e.g. Linked List, BST, etc.) for easier learning and convenience.",
+        subcommands = {
+                FdsFxBinarySearchTree.class,
+        },
 
+        mixinStandardHelpOptions = true,
+        version = "fdsfx 1.0"
+)
+public class FdsFx implements Runnable {
+    @Override
+    public void run() {
+        CommandLine.usage(this, System.out);
     }
 }
