@@ -15,7 +15,8 @@ public class FdsFxBinarySearchTree implements Runnable {
             names = { "-i", "--insert" },
             description = "Comma-separated list of numbers to add.",
             split = ",",
-            required = true
+            required = false,
+            defaultValue = "5,3,6"
     )
     private int[] values;
 
