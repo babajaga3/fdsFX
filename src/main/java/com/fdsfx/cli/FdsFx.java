@@ -1,5 +1,6 @@
 package com.fdsfx.cli;
 
+import com.fdsfx.Main;
 import com.fdsfx.cli.subcommands.FdsFxBinarySearchTree;
 import picocli.CommandLine;
 import picocli.CommandLine.*;
@@ -18,5 +19,6 @@ public class FdsFx implements Runnable {
     @Override
     public void run() {
         CommandLine.usage(this, System.out);
+        Main.signalWindowClosed();
     }
 }
