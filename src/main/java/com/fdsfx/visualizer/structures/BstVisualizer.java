@@ -56,6 +56,12 @@ public class BstVisualizer extends BaseVisualizer {
         buildEdges(bst.getRoot());
     }
 
+    private void redraw() {
+        contentGroup.getChildren().clear();
+        nodeViews.clear();
+        draw();
+    }
+
     private void buildNodeViews(BinarySearchTreeNode<Integer> node, double x, double y, double spread) {
         if (node == null) return;
 
@@ -79,11 +85,6 @@ public class BstVisualizer extends BaseVisualizer {
         }
     }
 
-    private void redraw() {
-        contentGroup.getChildren().clear();
-        nodeViews.clear();
-        draw();
-    }
 
     private Line makeEdge(BinarySearchTreeNode<Integer> from, BinarySearchTreeNode<Integer> to) {
         Pane fromView = nodeViews.get(from);
