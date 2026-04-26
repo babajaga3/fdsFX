@@ -1,0 +1,42 @@
+package com.fdsfx.structures.linkedlist;
+
+public class LinkedList {
+    private LinkedListNode<Integer> head;
+    private LinkedListNode<Integer> tail;
+
+    private int size;
+
+    public LinkedList() {
+        head = null;
+        tail = null;
+        size = 0;
+    }
+
+    public void add(int data) {
+        if (head == null) {
+            head = new LinkedListNode<>(data);
+            tail = head;
+
+            return;
+        }
+
+        LinkedListNode<Integer> newNode = new LinkedListNode<>(data);
+
+        while (head.getNext() != null) {
+            head = head.getNext();
+        }
+
+        head.setNext(newNode);
+
+        tail = newNode;
+        size++;
+    }
+
+    public LinkedListNode<Integer> getHead() {
+        return head;
+    }
+
+    public LinkedListNode<Integer> getTail() {
+        return tail;
+    }
+}
