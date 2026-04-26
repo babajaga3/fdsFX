@@ -4,8 +4,6 @@ import com.fdsfx.cli.subcommands.FdsFxBinarySearchTree;
 import picocli.CommandLine;
 import picocli.CommandLine.*;
 
-import java.util.concurrent.Callable;
-
 @Command(
         name = "fdsfx",
         description = "Visualizes common data structures (e.g. Linked List, BST, etc.) for easier learning and convenience.",
@@ -14,7 +12,7 @@ import java.util.concurrent.Callable;
         },
 
         mixinStandardHelpOptions = true,
-        version = "fdsfx 1.0"
+        version = "fdsFX 1.0"
 )
 public class FdsFx implements Runnable {
     @Override
