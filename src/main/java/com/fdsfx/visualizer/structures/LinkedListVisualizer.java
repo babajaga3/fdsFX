@@ -50,7 +50,7 @@ public class LinkedListVisualizer extends BaseVisualizer {
 
     @Override
     protected void draw() {
-        buildNodeViews(linkedList.getHead(), 500, 300);
+        buildNodeViews(linkedList.getHead(), 500 - (linkedList.size() * 40), 300);
         buildEdges(linkedList.getHead());
     }
 

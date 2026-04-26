@@ -35,6 +35,10 @@ public class LinkedList implements DataStructure {
         size++;
     }
 
+    public int size() {
+        return size;
+    }
+
     public LinkedListNode<Integer> getHead() {
         return head;
     }
