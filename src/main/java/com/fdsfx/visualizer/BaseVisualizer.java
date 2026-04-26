@@ -113,6 +113,7 @@ public abstract class BaseVisualizer extends Application {
 
     protected abstract void draw();
     protected abstract String getTitle();
+
     protected Node buildToolbar() {
         HBox bar = new HBox(8);
         bar.setStyle("-fx-padding: 8 12; -fx-background-color: #181825;");

@@ -44,7 +44,6 @@ public class BstVisualizer extends BaseVisualizer {
             } catch (NumberFormatException ex) { /* ignore bad input */ }
         });
 
-        // Let user press Enter instead of clicking
         input.setOnAction(e -> insertBtn.fire());
 
         bar.getChildren().addAll(input, insertBtn);
@@ -53,21 +52,22 @@ public class BstVisualizer extends BaseVisualizer {
 
     @Override
     protected void draw() {
-        // ── Pass 1: create all node views and store positions ─────────
         buildNodeViews(bst.getRoot(), 500, 60, 200);
-
-        // ── Pass 2: create edges with property bindings ───────────────
         buildEdges(bst.getRoot());
+    }
 
-        // ── Pass 3: add edges first (behind), then nodes on top ───────
-        // edges are already added inside buildEdges, nodes inside buildNodeViews
+    private void redraw() {
+        contentGroup.getChildren().clear();
+        nodeViews.clear();
+        draw();
     }
 
     private void buildNodeViews(BinarySearchTreeNode<Integer> node, double x, double y, double spread) {
         if (node == null) return;
+
         Pane view = makeNode(String.valueOf(node.getData()), x, y, "bst-node");
         nodeViews.put(node, view);
-        contentGroup.getChildren().add(view);   // ← contentGroup, not canvas
+        contentGroup.getChildren().add(view);
 
         if (node.getLeft()  != null) buildNodeViews(node.getLeft(),  x - spread, y + 80, spread / 2);
         if (node.getRight() != null) buildNodeViews(node.getRight(), x + spread, y + 80, spread / 2);
@@ -76,20 +76,16 @@ public class BstVisualizer extends BaseVisualizer {
     private void buildEdges(BinarySearchTreeNode<Integer> node) {
         if (node == null) return;
         if (node.getLeft()  != null) {
-            contentGroup.getChildren().add(0, makeEdge(node, node.getLeft()));  // add at index 0 = behind nodes
+            contentGroup.getChildren().addFirst(makeEdge(node, node.getLeft()));
             buildEdges(node.getLeft());
         }
         if (node.getRight() != null) {
-            contentGroup.getChildren().add(0, makeEdge(node, node.getRight()));
+            contentGroup.getChildren().addFirst(makeEdge(node, node.getRight()));
             buildEdges(node.getRight());
         }
     }
 
-    private void redraw() {
-        contentGroup.getChildren().clear();
-        nodeViews.clear();
-        draw();
-    }
+
     private Line makeEdge(BinarySearchTreeNode<Integer> from, BinarySearchTreeNode<Integer> to) {
         Pane fromView = nodeViews.get(from);
         Pane toView   = nodeViews.get(to);
