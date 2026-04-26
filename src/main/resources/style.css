@@ -1,0 +1,23 @@
+.node-circle {
+    -fx-fill: #89b4fa;
+    -fx-stroke: #cdd6f4;
+    -fx-stroke-width: 2;
+    -fx-cursor: hand;
+}
+.node-circle:hover  { -fx-fill: #b4befe; }
+
+.bst-node   { -fx-fill: #89b4fa; }   /* blue  */
+.list-node  { -fx-fill: #a6e3a1; }   /* green */
+.graph-node { -fx-fill: #fab387; }   /* peach */
+
+.node-label {
+    -fx-fill: #1e1e2e;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.edge {
+    -fx-stroke: #585b70;
+    -fx-stroke-width: 2;
+}
