@@ -1,38 +1,28 @@
 package com.fdsfx;
 
+import com.fdsfx.cli.FdsFx;
+import javafx.application.Platform;
 import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
 
-import java.io.File;
-import java.math.BigInteger;
-import java.nio.file.Files;
-import java.security.MessageDigest;
-import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 
-@Command(name = "checksum", mixinStandardHelpOptions = true, version = "checksum 4.0",
-        description = "Prints the checksum (SHA-256 by default) of a file to STDOUT.")
-class CheckSum implements Callable<Integer> {
+public class Main {
+    private static final CountDownLatch jfxDone = new CountDownLatch(1);
 
-    @Parameters(index = "0", description = "The file whose checksum to calculate.")
-    private File file;
+    static void main(String[] args) throws InterruptedException {
+        Platform.startup(() -> {});
+        Platform.setImplicitExit(false); // prevent JFX from exiting on its own
 
-    @Option(names = {"-a", "--algorithm"}, description = "MD5, SHA-1, SHA-256, ...")
-    private String algorithm = "SHA-256";
+        int exitCode = new CommandLine(new FdsFx()).execute(args);
 
-    @Override
-    public Integer call() throws Exception { // your business logic goes here...
-        byte[] fileContents = Files.readAllBytes(file.toPath());
-        byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
-        System.out.printf("%0" + (digest.length*2) + "x%n", new BigInteger(1, digest));
-        return 0;
+        // Block here until the last window signals it's closed
+        jfxDone.await();
+
+        Platform.exit();
+        System.exit(exitCode);
     }
 
-    // this example implements Callable, so parsing, error handling and handling user
-    // requests for usage help or version help can be done with one line of code.
-    public static void main(String... args) {
-        int exitCode = new CommandLine(new CheckSum()).execute(args);
-        System.exit(exitCode);
+    public static void signalWindowClosed() {
+        jfxDone.countDown();
     }
 }
