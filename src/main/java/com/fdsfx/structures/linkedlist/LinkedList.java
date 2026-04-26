@@ -23,12 +23,13 @@ public class LinkedList implements DataStructure {
         }
 
         LinkedListNode<Integer> newNode = new LinkedListNode<>(data);
+        LinkedListNode<Integer> current = head;
 
-        while (head.getNext() != null) {
-            head = head.getNext();
+        while (current.getNext() != null) {
+            current = current.getNext();
         }
 
-        head.setNext(newNode);
+        current.setNext(newNode);
 
         tail = newNode;
         size++;
