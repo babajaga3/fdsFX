@@ -1,6 +1,5 @@
 package com.fdsfx.visualizer;
 
-import com.fdsfx.structures.DataStructure;
 import com.fdsfx.structures.binarysearchtree.BinarySearchTree;
 import com.fdsfx.visualizer.structures.BstVisualizer;
 import javafx.application.Platform;
