@@ -58,6 +58,7 @@ public class BstVisualizer extends BaseVisualizer {
 
     private void buildNodeViews(BinarySearchTreeNode<Integer> node, double x, double y, double spread) {
         if (node == null) return;
+
         Pane view = makeNode(String.valueOf(node.getData()), x, y, "bst-node");
         nodeViews.put(node, view);
         contentGroup.getChildren().add(view);
