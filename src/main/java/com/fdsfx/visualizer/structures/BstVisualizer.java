@@ -83,6 +83,7 @@ public class BstVisualizer extends BaseVisualizer {
         nodeViews.clear();
         draw();
     }
+
     private Line makeEdge(BinarySearchTreeNode<Integer> from, BinarySearchTreeNode<Integer> to) {
         Pane fromView = nodeViews.get(from);
         Pane toView   = nodeViews.get(to);
