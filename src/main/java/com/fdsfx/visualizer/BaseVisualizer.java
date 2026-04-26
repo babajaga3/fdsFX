@@ -60,7 +60,7 @@ public abstract class BaseVisualizer extends Application {
 
         Scene scene = new Scene(root, 1100, 720);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
-        stage.setTitle("FDS FX — " + getTitle());
+        stage.setTitle("fdsFX — " + getTitle());
         stage.setScene(scene);
         stage.setOnHidden(e -> Main.signalWindowClosed());
         stage.show();
