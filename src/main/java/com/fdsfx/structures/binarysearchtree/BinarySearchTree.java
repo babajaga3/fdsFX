@@ -1,7 +1,9 @@
 package com.fdsfx.structures.binarysearchtree;
 
 
-public class BinarySearchTree {
+import com.fdsfx.structures.DataStructure;
+
+public class BinarySearchTree implements DataStructure {
     private BinarySearchTreeNode<Integer> root = null;
 
     public BinarySearchTree(BinarySearchTreeNode<Integer> root) {

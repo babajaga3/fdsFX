@@ -1,6 +1,8 @@
 package com.fdsfx.structures.linkedlist;
 
-public class LinkedList {
+import com.fdsfx.structures.DataStructure;
+
+public class LinkedList implements DataStructure {
     private LinkedListNode<Integer> head;
     private LinkedListNode<Integer> tail;
 
