@@ -67,7 +67,6 @@ public abstract class BaseVisualizer extends Application {
     }
 
     private void applyTransform() {
-        // ← contentGroup moves, canvas stays put
         contentGroup.setTranslateX(translateX);
         contentGroup.setTranslateY(translateY);
         contentGroup.setScaleX(scale);
